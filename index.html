@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sylver N. Brown — Systems Administrator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      border-bottom: 0.5px solid #1a1a1a;
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.9);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-logo { font-size: 15px; font-weight: 500; color: #fff; letter-spacing: -0.3px; }
+
+    .nav-links { display: flex; gap: 28px; }
+
+    .nav-link {
+      color: #555;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover, .nav-link.active { color: #fff; }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* HERO */
+    .hero { padding: 80px 40px 56px; max-width: 800px; }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-name {
+      font-size: 56px;
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero-name span { font-weight: 600; }
+
+    .hero-title {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 32px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+
+    .badge {
+      border: 0.5px solid #222;
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: #888;
+      background: #0a0a0a;
+    }
+
+    .badge.green { border-color: #1a3a1a; color: #4caf50; background: #0a1a0a; }
+    .badge.blue { border-color: #1a2a3a; color: #4da6ff; background: #0a0f1a; }
+
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-secondary {
+      background: transparent;
+      color: #888;
+      border: 0.5px solid #222;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover { color: #fff; border-color: #444; }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 0.5px solid #111; margin: 0 40px; }
+
+    /* SECTIONS */
+    .section { padding: 56px 40px; }
+
+    .section-label {
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #111;
+      border: 0.5px solid #111;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .stat { background: #000; padding: 28px; text-align: center; }
+    .stat-num { font-size: 36px; font-weight: 300; color: #fff; letter-spacing: -1.5px; }
+    .stat-lbl { font-size: 11px; color: #444; margin-top: 6px; letter-spacing: 0.5px; }
+
+    /* ABOUT */
+    .about-text {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.9;
+      max-width: 600px;
+      font-weight: 300;
+    }
+
+    /* SKILLS */
+    .skills-group { margin-bottom: 40px; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: #111;
+      border: 0.5px solid #111;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .skill-item {
+      background: #000;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: #4caf50; flex-shrink: 0; }
+    .skill-dot.pending { background: #4da6ff; }
+    .skill-name { font-size: 13px; color: #888; }
+
+    /* PROJECTS */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .proj-card {
+      background: #080808;
+      border: 0.5px solid #1a1a1a;
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .proj-card:hover { border-color: #333; }
+
+    .proj-num { font-size: 11px; color: #333; letter-spacing: 2px; margin-bottom: 14px; }
+
+    .proj-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .proj-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .proj-tag {
+      font-size: 11px;
+      color: #444;
+      border: 0.5px solid #1a1a1a;
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 10px;
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+      font-weight: 400;
+    }
+
+    .status.live { background: #0a1a0a; color: #4caf50; border: 0.5px solid #1a3a1a; }
+    .status.wip { background: #0a0f1a; color: #4da6ff; border: 0.5px solid #1a2a3a; }
+    .status.soon { background: #111; color: #444; border: 0.5px solid #222; }
+
+    /* CERTS */
+    .cert-row { display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: #080808;
+      border: 0.5px solid #1a1a1a;
+      border-radius: 8px;
+      gap: 12px;
+    }
+
+    .cert-name { font-size: 13px; color: #888; }
+    .cert-val { font-size: 12px; color: #4caf50; }
+    .cert-val.blue { color: #4da6ff; }
+
+    /* CONTACT */
+    .contact-grid { display: flex; flex-direction: column; gap: 10px; max-width: 480px; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: #080808;
+      border: 0.5px solid #1a1a1a;
+      border-radius: 8px;
+    }
+
+    .contact-label { font-size: 13px; color: #555; }
+    .contact-val { font-size: 12px; color: #888; }
+    .contact-val.green { color: #4caf50; }
+    .contact-val.blue { color: #4da6ff; }
+
+    /* FOOTER */
+    footer {
+      padding: 24px 40px;
+      border-top: 0.5px solid #111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-text { font-size: 11px; color: #333; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .hero { padding: 48px 20px 40px; }
+      .hero-name { font-size: 40px; }
+      .section { padding: 40px 20px; }
+      .divider { margin: 0 20px; }
+      .stats-row { grid-template-columns: 1fr; }
+      footer { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Sylver Brown</div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="showPage('home', this)">home</a>
+    <a class="nav-link" onclick="showPage('projects', this)">projects</a>
+    <a class="nav-link" onclick="showPage('skills', this)">skills</a>
+    <a class="nav-link" onclick="showPage('contact', this)">contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Portfolio — 2026</div>
+    <div class="hero-name">Sylver N.<br><span>Brown</span></div>
+    <div class="hero-title">
+      Systems Administrator &nbsp;·&nbsp; Network Engineer in Training &nbsp;·&nbsp; Chicago, IL
+    </div>
+    <div class="hero-badges">
+      <span class="badge green">● Open to work</span>
+      <span class="badge blue">Relocating July 2026</span>
+      <span class="badge">Cisco CCNA in progress</span>
+      <span class="badge">Penn State · B.S. Finance · 3.7 GPA</span>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showPage('contact', document.querySelectorAll('.nav-link')[3])">get in touch</button>
+      <button class="btn-secondary" onclick="showPage('projects', document.querySelectorAll('.nav-link')[1])">view projects →</button>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">by the numbers</div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">3,000+</div>
+        <div class="stat-lbl">users supported</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-lbl">buildings managed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">95%</div>
+        <div class="stat-lbl">first-touch close rate</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">about</div>
+    <p class="about-text">
+      IT professional with hands-on ownership of enterprise infrastructure across a 3,000+ user, 8-building environment. Sole administrator of Palo Alto Panorama, Active Directory, Microsoft Entra ID, Google Workspace, Duo MFA, DHCP/DNS, and Cisco Webex UCaaS. Finance degree from Penn State adds rare business context to technical decision making. Currently building homelab projects and pursuing Cisco CCNA.
+    </p>
+  </div>
+
+</div>
+
+<!-- PROJECTS -->
+<div id="projects" class="page">
+  <div class="section">
+    <div class="section-label">lab projects</div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 01</div>
+        <div class="proj-title">Azure Active Directory &amp; Entra ID Lab <span class="status live">live</span></div>
+        <div class="proj-desc">Deployed Windows Server 2022 in Azure, promoted to Domain Controller, built enterprise OU structure across IT, HR, Workstations, and Servers. Automated bulk user provisioning via PowerShell — 100 users across OUs with error handling and self-verification. Configured GPOs for password policy and security baselines.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Azure</span>
+          <span class="proj-tag">Windows Server 2022</span>
+          <span class="proj-tag">Active Directory</span>
+          <span class="proj-tag">PowerShell</span>
+          <span class="proj-tag">GPO</span>
+          <span class="proj-tag">Entra ID</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 02</div>
+        <div class="proj-title">Microsoft Intune MDM Lab <span class="status wip">in progress</span></div>
+        <div class="proj-desc">Configuring device enrollment, compliance policies, app deployment, and Autopilot using M365 Developer Tenant. Documenting the full endpoint management lifecycle from enrollment through policy enforcement.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Intune</span>
+          <span class="proj-tag">M365</span>
+          <span class="proj-tag">Autopilot</span>
+          <span class="proj-tag">Entra ID</span>
+          <span class="proj-tag">Defender</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 03</div>
+        <div class="proj-title">pfSense Firewall Lab <span class="status soon">coming soon</span></div>
+        <div class="proj-desc">VLAN segmentation, firewall rule configuration, and network security policy implementation. Building directly toward CCNA exam objectives and bridging real-world Palo Alto experience to open-source firewall administration.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">pfSense</span>
+          <span class="proj-tag">VLANs</span>
+          <span class="proj-tag">Firewall Rules</span>
+          <span class="proj-tag">Network Segmentation</span>
+          <span class="proj-tag">CCNA</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 04</div>
+        <div class="proj-title">Linux Basics Lab <span class="status soon">coming soon</span></div>
+        <div class="proj-desc">Ubuntu Server VM in Azure — SSH configuration, user and group management, file permissions, and basic bash scripting. Closing the Linux gap that appears consistently on infrastructure and sysadmin job postings.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Ubuntu Server</span>
+          <span class="proj-tag">SSH</span>
+          <span class="proj-tag">User Management</span>
+          <span class="proj-tag">Bash</span>
+          <span class="proj-tag">File Permissions</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 05</div>
+        <div class="proj-title">PowerShell Automation Lab <span class="status wip">in progress</span></div>
+        <div class="proj-desc">Built bulk AD user provisioning script creating 100 users across IT and HR OUs with conditional OU targeting, try/catch error handling, and self-verification. Expanding to CSV-driven onboarding automation and scheduled task management.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">PowerShell</span>
+          <span class="proj-tag">Active Directory</span>
+          <span class="proj-tag">Automation</span>
+          <span class="proj-tag">Error Handling</span>
+          <span class="proj-tag">CSV Processing</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 06</div>
+        <div class="proj-title">AI Integration &amp; Governance Lab <span class="status soon">coming soon</span></div>
+        <div class="proj-desc">Enterprise AI governance patterns built on real-world experience administering Google Gemini access controls for 3,000+ users. Documenting security group frameworks, access control policies, and practical AI workflow integration using Claude API.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Claude API</span>
+          <span class="proj-tag">AI Governance</span>
+          <span class="proj-tag">Google Gemini</span>
+          <span class="proj-tag">Security Groups</span>
+          <span class="proj-tag">PowerShell</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="page">
+
+  <div class="section">
+    <div class="section-label">network &amp; security</div>
+    <div class="skills-group">
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Palo Alto Panorama</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">DHCP / DNS</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">VLANs</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">VPN (GlobalProtect)</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">TCP/IP</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Wireless / AP Troubleshooting</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Webroot EDR</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Securly Web Filter</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">identity &amp; access</div>
+    <div class="skills-group">
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Active Directory</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Microsoft Entra ID (Azure AD)</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Group Policy (GPO)</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Duo MFA (LDAP Sync)</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Google Workspace Admin</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Google Vault</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">MFA Enforcement</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">AI Platform Governance</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">systems &amp; endpoint</div>
+    <div class="skills-group">
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Windows Server</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Windows 10 / 11</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Chromebook Fleet MDM (3,000+)</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">PowerShell Automation</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Cisco Webex UCaaS</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">ConnectWise / NetSupport</span></div>
+        <div class="skill-item"><div class="skill-dot pending"></div><span class="skill-name">Microsoft Azure (in progress)</span></div>
+        <div class="skill-item"><div class="skill-dot pending"></div><span class="skill-name">Microsoft Intune (in progress)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">certifications &amp; education</div>
+    <div class="cert-row">
+      <div class="cert-item">
+        <span class="cert-name">Cisco CCNA</span>
+        <span class="cert-val blue">In Progress — Q3 2026</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">B.S. Finance — The Pennsylvania State University</span>
+        <span class="cert-val">GPA 3.7 · December 2024</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+  <div class="section">
+    <div class="section-label">get in touch</div>
+    <h2 style="font-size:40px;font-weight:300;color:#fff;letter-spacing:-1.5px;margin-bottom:12px;line-height:1.1">Let's work<br>together.</h2>
+    <p style="font-size:14px;color:#555;margin-bottom:40px;line-height:1.9;max-width:480px;font-weight:300">
+      Actively seeking Systems Administrator and IT Administrator roles in Chicago, Austin, and Denver. Open to conversations about infrastructure, network engineering, and managed services.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <span class="contact-val">nicholasbrownbusiness@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/sylver-brown-b52473250/" class="contact-val blue" style="text-decoration:none">linkedin.com/in/sylver-brown-b52473250</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Location</span>
+        <span class="contact-val">Relocating to Chicago — July 2026</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Status</span>
+        <span class="contact-val green">● Actively interviewing</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Target roles</span>
+        <span class="contact-val">Systems / IT Administrator</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-text">Sylver N. Brown · Systems Administrator · 2026</span>
+  <span class="footer-text">Chicago · Austin · Denver</span>
+</footer>
+
+<script>
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
